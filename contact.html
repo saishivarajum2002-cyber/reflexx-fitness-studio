@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Reflexx Fitness Studio</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            box-sizing: border-box;
+        }
+
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2000;
+        }
+
+        .btn-float {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-float:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp {
+            background-color: #25D366;
+        }
+
+        .phone {
+            background-color: #6366f1;
+        }
+    </style>
+</head>
+
+<body class="h-full font-['DM_Sans']">
+    <div id="app-wrapper" class="w-full h-full overflow-auto" style="background: #0a0a0f;">
+        <!-- Navigation -->
+        <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+            style="background: rgba(10, 10, 15, 0.9); backdrop-filter: blur(12px);">
+            <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <svg class="h-10 w-auto" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(160, 40)">
+                            <path d="M40,60 Q10,55 5,30 Q20,35 35,45 Q15,25 10,5 Q25,15 40,35 Q30,10 35,0 Q45,20 50,45"
+                                fill="white" />
+                            <path d="M45,10 H85 V25 H65 V45 H80 V60 H65 V100 H45 Z" fill="white" />
+                        </g>
+                        <g transform="translate(70, 180)">
+                            <text x="0" y="40" font-family="Arial Black, sans-serif" font-size="52" letter-spacing="-2"
+                                fill="white">
+                                REFLE<tspan fill="#e62e2d">X</tspan>
+                            </text>
+                            <text x="255" y="10" font-family="Arial, sans-serif" font-size="12" font-weight="bold"
+                                fill="white">TM</text>
+                        </g>
+                        <text x="200" y="250" text-anchor="middle" font-family="Verdana, sans-serif" font-size="18"
+                            font-weight="bold" letter-spacing="4" fill="#888">
+                            <tspan fill="#d48b59">FITNESS</tspan> STUDIO
+                        </text>
+                    </svg>
+                    <div class="text-xl font-bold tracking-tight uppercase"
+                        style="color: #f4f4f5; font-family: 'Playfair Display', serif;">
+                        Reflexx<span style="color: #6366f1;">Fitness</span>
+                    </div>
+                </div>
+                <!-- Links -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-sm font-medium transition-colors hover:text-[#6366f1]"
+                        style="color: #a1a1aa;">Home</a>
+                    <a href="about.html" class="text-sm font-medium transition-colors hover:text-[#6366f1]"
+                        style="color: #a1a1aa;">About</a>
+                    <a href="programs.html" class="text-sm font-medium transition-colors hover:text-[#6366f1]"
+                        style="color: #a1a1aa;">Programs</a>
+                    <a href="index.html#gallery" class="text-sm font-medium transition-colors hover:text-[#6366f1]"
+                        style="color: #a1a1aa;">Gallery</a>
+                    <a href="contact.html" class="text-sm font-medium transition-colors text-[#6366f1]"
+                        style="color: #a1a1aa;">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2" style="color: #f4f4f5;">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+                <div class="flex flex-col gap-4">
+                    <a href="index.html" class="text-sm font-medium" style="color: #a1a1aa;">Home</a>
+                    <a href="about.html" class="text-sm font-medium" style="color: #a1a1aa;">About</a>
+                    <a href="programs.html" class="text-sm font-medium" style="color: #a1a1aa;">Programs</a>
+                    <a href="contact.html" class="text-sm font-medium" style="color: #a1a1aa;">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contact Header -->
+        <section class="relative pt-32 pb-12 px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-semibold mb-6 text-white"
+                style="font-family: 'Playfair Display', serif;">Let's Talk</h1>
+            <p class="text-xl text-zinc-400">Questions? Ready to join? We are here to help.</p>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="pb-24 px-6 md:px-0 bg-[#0a0a0f] pt-12">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+
+                <!-- Contact Info (Left) -->
+                <div class="space-y-8 order-2 md:order-1">
+                    <div class="flex gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 text-[#6366f1]">
+                            <i class="fas fa-map-marker-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold text-lg">Visit Us</h4>
+                            <a href="https://maps.app.goo.gl/q9Qw5Nk3NMPB2rzJ8" target="_blank"
+                                class="text-zinc-400 hover:text-[#6366f1] transition-colors">
+                                First floor, 76th Cross Road, 178, Magadi Main Rd,<br>6th Block, Rajajinagar,
+                                Bengaluru, Karnataka 560023
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Map Image -->
+                    <div class="w-full h-64 rounded-xl overflow-hidden border border-zinc-800 shadow-lg group relative">
+                        <a href="https://maps.app.goo.gl/q9Qw5Nk3NMPB2rzJ8" target="_blank" class="block w-full h-full">
+                            <img src="images/map.png" alt="Location Map"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none">
+                                <div
+                                    class="bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-map-marker-alt text-[#6366f1] text-2xl drop-shadow-md"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 text-[#6366f1]">
+                            <i class="fas fa-phone-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold text-lg">Call Us</h4>
+                            <p class="text-zinc-400">078928 00197</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 text-[#6366f1]">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold text-lg">Opening Hours</h4>
+                            <div class="text-zinc-400 grid gap-1">
+                                <p><span class="text-white w-20 inline-block">Mon-Fri:</span> 6am - 11am & 3pm - 9pm</p>
+                                <p><span class="text-white w-20 inline-block">Sat:</span> 6am - 11am & 4pm - 8pm</p>
+                                <p><span class="text-white w-20 inline-block">Sun:</span> 7am - 11am</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (Right) -->
+                <div class="bg-[#18181b] p-8 rounded-2xl border border-zinc-800 order-1 md:order-2">
+                    <h3 class="text-2xl font-semibold text-white mb-6" style="font-family: 'Playfair Display', serif;">
+                        Send a Message</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-zinc-400 mb-2 text-sm">Full Name</label>
+                            <input type="text"
+                                class="w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-[#6366f1]"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-zinc-400 mb-2 text-sm">Phone Number</label>
+                            <input type="tel"
+                                class="w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-[#6366f1]"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-zinc-400 mb-2 text-sm">Email Address</label>
+                            <input type="email"
+                                class="w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-[#6366f1]"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-zinc-400 mb-2 text-sm">Message</label>
+                            <textarea rows="4"
+                                class="w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white resize-none focus:outline-none focus:border-[#6366f1]"
+                                required></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-4 text-white font-medium rounded-lg bg-[#6366f1] hover:bg-indigo-500 transition-colors shadow-lg">Send
+                            Message</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-16" style="background: #0a0a0f; border-top: 1px solid #18181b;">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid md:grid-cols-4 gap-12 mb-12">
+                    <!-- Brand Column -->
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2">
+                            <svg class="h-8 w-auto" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                                <g transform="translate(160, 40)">
+                                    <path
+                                        d="M40,60 Q10,55 5,30 Q20,35 35,45 Q15,25 10,5 Q25,15 40,35 Q30,10 35,0 Q45,20 50,45"
+                                        fill="white" />
+                                    <path d="M45,10 H85 V25 H65 V45 H80 V60 H65 V100 H45 Z" fill="white" />
+                                </g>
+                                <g transform="translate(70, 180)">
+                                    <text x="0" y="40" font-family="Arial Black, sans-serif" font-size="52"
+                                        letter-spacing="-2" fill="white">REFLE<tspan fill="#e62e2d">X</tspan></text>
+                                    <text x="255" y="10" font-family="Arial, sans-serif" font-size="12"
+                                        font-weight="bold" fill="white">TM</text>
+                                </g>
+                                <text x="200" y="250" text-anchor="middle" font-family="Verdana, sans-serif"
+                                    font-size="18" font-weight="bold" letter-spacing="4" fill="#888">
+                                    <tspan fill="#d48b59">FITNESS</tspan> STUDIO
+                                </text>
+                            </svg>
+                            <div class="text-lg font-bold tracking-tight uppercase"
+                                style="color: #f4f4f5; font-family: 'Playfair Display', serif;">
+                                Reflexx<span style="color: #6366f1;">Fitness</span>
+                            </div>
+                        </div>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            A premium fitness destination in Rajajinagar, Bengaluru. We combine gymnastics, strength
+                            training, and community to help you reach your peak potential.
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:bg-[#6366f1] bg-[#18181b] text-zinc-400 hover:text-white"><i
+                                    class="fab fa-instagram"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:bg-[#6366f1] bg-[#18181b] text-zinc-400 hover:text-white"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:bg-[#6366f1] bg-[#18181b] text-zinc-400 hover:text-white"><i
+                                    class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="text-white font-semibold mb-6">Quick Links</h4>
+                        <ul class="space-y-3 text-sm text-zinc-400">
+                            <li><a href="index.html" class="hover:text-[#6366f1] transition-colors">Home</a></li>
+                            <li><a href="about.html" class="hover:text-[#6366f1] transition-colors">About Us</a></li>
+                            <li><a href="programs.html" class="hover:text-[#6366f1] transition-colors">Our Programs</a>
+                            </li>
+                            <li><a href="index.html#gallery" class="hover:text-[#6366f1] transition-colors">Gallery</a>
+                            </li>
+                            <li><a href="contact.html" class="hover:text-[#6366f1] transition-colors">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Programs -->
+                    <div>
+                        <h4 class="text-white font-semibold mb-6">Programs</h4>
+                        <ul class="space-y-3 text-sm text-zinc-400">
+                            <li><a href="programs.html" class="hover:text-[#6366f1] transition-colors">Strength &
+                                    Conditioning</a></li>
+                            <li><a href="programs.html" class="hover:text-[#6366f1] transition-colors">Kids
+                                    Gymnastics</a></li>
+                            <li><a href="programs.html" class="hover:text-[#6366f1] transition-colors">Flexibility &
+                                    Mobility</a></li>
+                            <li><a href="programs.html" class="hover:text-[#6366f1] transition-colors">Personal
+                                    Training</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div>
+                        <h4 class="text-white font-semibold mb-6">Stay Updated</h4>
+                        <p class="text-zinc-400 text-sm mb-4">Subscribe to get the latest fitness tips and studio
+                            updates.</p>
+                        <form class="space-y-3">
+                            <input type="email" placeholder="Enter your email"
+                                class="w-full px-4 py-3 rounded-lg bg-[#18181b] border border-zinc-800 text-white focus:outline-none focus:border-[#6366f1] text-sm">
+                            <button type="submit"
+                                class="w-full py-3 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white text-sm font-medium transition-colors">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-sm text-zinc-500">© 2024 Reflexx Fitness Studio. All rights reserved.</p>
+                    <div class="flex gap-6 text-sm text-zinc-500">
+                        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Contact Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/917892800197" target="_blank" class="btn-float whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+917892800197" class="btn-float phone">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Thanks! We'll get back to you soon.");
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>
